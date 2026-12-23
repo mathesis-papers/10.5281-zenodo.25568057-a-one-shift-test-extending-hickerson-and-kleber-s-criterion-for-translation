@@ -5,13 +5,15 @@
 For Open Problem 0 of Hickerson and Kleber (1999, JIS Article 99.1.4, §4, after (4.2)), we extend their polynomial criterion to a one-shift test for reduction to zero by absolute differences of squares. For a nonempty multiset of k integers, every translate reduces to zero exactly when k is even and the specified translate admits a zero reduction of height at most k/2. Parity at each depth bounds the height, and a coefficient estimate determines the translate. We classify all such multisets through size six and show that eight is the smallest size of an asymmetric set of distinct integers with this property.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25568058](https://doi.org/10.5281/zenodo.25568058)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25568057](https://doi.org/10.5281/zenodo.25568057)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [hickerson-kleber-one-shift](https://mathesis-omega-research.apps.chrono-ai.fun/papers/hickerson-kleber-one-shift?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). A one-shift test extending Hickerson and Kleber's criterion for translation invariant reductions. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/hickerson-kleber-one-shift?version=1
+Haobo Ma, Wenlin Zhang (2026). A one-shift test extending Hickerson and Kleber's criterion for translation invariant reductions. Mathesis, version 1. https://doi.org/10.5281/zenodo.25568058
 
 ## Statement progress
 
