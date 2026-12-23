@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A one-shift test extending Hickerson and Kleber's criterion for translation invariant reductions},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Reductions by differences of squares; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A one-shift test extending Hickerson and Kleber's\\
+criterion for translation invariant reductions}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For Open Problem~0 of Hickerson and Kleber (1999, JIS Article 99.1.4,
+\S4, after (4.2)~\cite{HK}), we extend their polynomial criterion to a
+one-shift test for reduction to zero by absolute differences of squares. For a nonempty multiset of \(k\) integers, every translate
+reduces to zero exactly when \(k\) is even and the specified translate
+admits a zero reduction of height at most \(k/2\).
+Parity at each depth bounds the height, and a coefficient estimate
+determines the translate. We classify all such multisets through size
+six and show that eight is the smallest size of an asymmetric set of
+distinct integers with this property.
+\end{abstract}
+
+\section{The question and the test}
+
+A move replaces two occurrences \(u,v\) by \(f(u,v)=|u^2-v^2|\).
+For a nonempty finite multiset \(S\) of integers, write \(r(S)\) for the
+least attainable final entry \cite[\S0]{HK}. Hickerson and Kleber
+\cite[\S4, Open Problem~0]{HK} pose the following problem.
+\begin{quote}
+\textquotedblleft Find necessary and sufficient conditions on a multiset of integers
+\(\{a_1,\ldots,a_k\}\) so that
+\(r(\{n+a_1,\ldots,n+a_k\})=0\) for all \(n\).\textquotedblright
+\end{quote}
+Call such a multiset \emph{universal}. Hickerson and Kleber
+\cite[\S4, following Open Problem~0]{HK} observe that a fixed reduction
+has a polynomial whose zeros are its successful shifts. Their argument
+already gives a finite test by enumerating polynomial identities.
+It also shows that, unless the multiset is universal, only finitely
+many shifts succeed. We bound the height of every identity tree and
+specify a single shift at which to test trees within this bound.
+The shift can be very large.
+
+Write \(n+A\) for translation of each occurrence in \(A\).
+A reduction tree is a rooted full binary tree whose leaves carry the input
+occurrences. Evaluate each internal vertex by applying \(f\) to its two
+children. Height counts edges on a longest path from the root to a leaf.
+Each sequence of moves builds such a tree by joining the trees of the
+two entries consumed. Conversely, evaluating children before parents
+realizes the tree by legal moves.
+
+\begin{theorem}\label{main}
+Let \(A\) be a nonempty finite multiset of integers of size \(k\).
+Put \(B=A-\min A\) (subtract the minimum from every entry) and set
+\[
+ D=\max A-\min A,\qquad H=\lfloor k/2\rfloor,\qquad
+ T=1+\bigl(2(D+1)\bigr)^{2^{\max(H-1,0)}}.
+\]
+For each integer \(n\), let \(r(n+A)\) be the minimum final value
+when pairs \(u,v\) in the translated multiset \(\{n+a:a\in A\}\) with multiplicities
+are replaced by \(|u^2-v^2|\) until one entry remains.
+Then \(r(n+A)=0\) for every integer \(n\) if and only if \(k\) is even
+and some binary tree of these moves on \(T+B\) gives zero with
+at most \(H\) edges on each root-to-leaf path.
+The tested shift of \(A\) is \(T-\min A\).
+\end{theorem}
+
+\section{Why one shift suffices}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+A singleton retains its signed value and fails the universal condition.
+For \(k\ge2\), every final entry is nonnegative, so attaining zero is
+equivalent to having minimum zero. The translates of \(A\) and \(B\)
+form the same family.
+
+\smallskip\noindent
+\textit{An identity.}
+Use the polynomial argument of Hickerson and Kleber \cite[\S4, after
+Open Problem~0]{HK}. Order the two children at each fork and attach a
+polynomial \(P_v\in\mathbb Z[X]\) to each vertex \(v\). A leaf of offset
+\(b\in B\) gives \(X+b\), and a fork with children \(l,r\) gives
+\(P_l^2-P_r^2\). At any integer \(x\), the square of each vertex value
+on \(x+B\) equals \(P_v(x)^2\), by induction. Thus the root gives zero
+precisely at the zeros of its polynomial \(P\). There are finitely many
+trees with these labelled leaves. If every shift succeeds, one tree
+succeeds infinitely often, so \(P=0\). Conversely such a tree works
+for every shift.
+
+\smallskip\noindent
+\textit{The height of an identity tree.}
+Let \(L_i\) and \(I_i\) count leaves and internal vertices at depth \(i\),
+with the root at depth zero. In \(\mathbb F_2[X]\) subtraction is addition
+and squaring distributes over sums. Each leaf at depth \(i\) therefore
+contributes \((X+b)^{2^i}=X^{2^i}+b\) modulo two. Consequently
+\[
+ [X^{2^i}]P\equiv L_i\pmod 2 ,
+\]
+where brackets denote coefficient extraction.
+If \(P=0\), all \(L_i\) are even, hence so is \(k\).
+Since \(I_i+L_i=2I_{i-1}\) for \(i\ge1\), every \(I_i\) below the root
+is even as well. For height \(h\), a longest path gives \(I_i>0\)
+for \(0\le i<h\). Counting edges gives \(k-1\) internal vertices,
+because twice their number equals the total number of vertices less one.
+Thus
+\[
+ k-1=\sum_{i=0}^{h-1} I_i\ \ge\ 1+2(h-1).
+\]
+This proves \(h\le H\) and gives the required tree at \(T\).
+
+\smallskip\noindent
+\textit{Recovering the identity.}
+Suppose a tree of height at most \(H\) gives zero at \(T\).
+Write \(\|Q\|_1\) for the sum of the absolute values of the coefficients of \(Q\)
+and put \(C=2(D+1)\). For a subtree of height \(j\) with polynomial
+\(Q\) we claim
+\[
+ 2\|Q\|_1\le C^{2^j}.
+\]
+At a leaf this follows from \(0\le b\le D\). At a fork, each child
+polynomial \(U,V\) has norm at most \(M/2\) by induction, where
+\(M=C^{2^{j-1}}\). The triangle inequality and convolution give
+\[
+ 2\|U^2-V^2\|_1\le 2\bigl(\|U\|_1^2+\|V\|_1^2\bigr)
+ \le M^2=C^{2^j}.
+\]
+Apply the estimate to the two children of the root. One of \(U-V,U+V\)
+vanishes at \(T\), since \(U(T)^2=V(T)^2\). Each has norm at most
+\(C^{2^{H-1}}=T-1\). If the vanishing factor were nonzero, dividing out
+the largest power of \(X\) would give a polynomial still vanishing at
+\(T>0\) with nonzero constant coefficient of magnitude less than \(T\).
+Evaluation modulo \(T\) makes that coefficient divisible by \(T\),
+a contradiction. Hence the root polynomial is zero.
+\end{proof}
+
+\section{A finite recurrence}
+
+For the normalized multiset \(B\), diameter \(D\) and integers \(T,H\)
+of Theorem~\ref{main}, put \(U_j=(T+D)^{2^j}\).
+For each integer \(q\), let \(E_j(q)\) contain submultisets of \(B\),
+with \(E_j(q)=\varnothing\) outside \(0\le q\le U_j\).
+Start with \(\{b\}\in E_0(T+b)\) for each \(b\in B\) and no other entries.
+To form level \(j+1\), retain level \(j\) and apply the following rules.
+In both rules insert a multiset sum only if each multiplicity fits in \(B\).
+\begin{itemize}
+\item In \(E_{j+1}(0)\) insert \(M+N\) for \(M,N\in E_j(u)\),
+\(0\le u\le U_j\). Taking \(M=N\) uses twice each multiplicity.
+\item For \(1\le q\le U_{j+1}\), take all integers
+\(1\le d\le e\le q\) with \(de=q\) and \(d\equiv e\pmod2\).
+In \(E_{j+1}(q)\) insert \(M+N\) whenever
+\[
+ M\in E_j((e+d)/2),\qquad N\in E_j((e-d)/2).
+\]
+\end{itemize}
+
+In fact \(M\in E_j(q)\) exactly when \(M\) is a submultiset of \(B\)
+admitting a tree on \(T+M\) of height at most \(j\) and value \(q\).
+The initial level describes leaves. For the induction step the child
+values lie in \([0,U_j]\), so their absolute difference of squares is
+at most \(U_j^2=U_{j+1}\). Equal values give precisely the zero rule.
+For unequal values \(u>v\ge0\), take \(d=u-v\), \(e=u+v\).
+Then \(de=q\), so \(e\le q\), and the two factors have equal parity.
+Conversely each allowed pair recovers nonnegative integer children
+\(u=(e+d)/2\), \(v=(e-d)/2\) with \(u^2-v^2=q\).
+The multiplicity bound lets us realize the two trees on disjoint
+occurrences. Joining them proves the converse step, and retaining the
+previous level accounts for shorter trees. Thus the arithmetic criterion
+is even \(k\) and \(B\in E_H(0)\). The ranges are finite but grow rapidly.
+
+\section{The first six sizes}
+
+A multiset is \emph{paired} if every multiplicity is even. Pairing
+equal entries gives zeros at any shift, and these zeros combine to zero.
+There is just one more family through size six.
+
+\begin{corollary}\label{six}
+Let \(A\) be a multiset of one to six integers. Every integer translate
+of \(A\) reduces to zero by replacing pairs \(x,y\) with \(|x^2-y^2|\)
+if and only if all multiplicities are even or
+\begin{equation}\label{family}
+ A=z+\left\{\pm\frac{u+d}{2},\ \pm\frac{u-d}{2},\ \pm 2d^2u\right\},
+\end{equation}
+where \(z\) is an integer and \(u,d\) are positive integers of the same
+parity. Each sign contributes one occurrence, even for zero.
+\end{corollary}
+
+\begin{proof}
+For a universal \(A\), take an identity tree on its original offsets
+as in Section~2. The two child polynomials at the root
+agree up to sign since their squares agree in \(\mathbb Z[X]\).
+Odd sizes are impossible by Theorem~\ref{main}. At size two the two
+leaves must have the same offset. For a pair of offsets with gap
+\(d\ge0\) and sum \(s\), taking the larger offset first gives the signed polynomial \(d(2X+s)\).
+At size four the height bound forces two pairs. Equality up to sign
+forces both gaps to vanish or the gaps and sums to coincide. Either
+way all multiplicities are even.
+
+At size six both children have height at most two. The root therefore
+splits the leaves as \(3+3\) or \(4+2\). In both cases, for two disjoint
+pairs with gaps \(d,e\) and sums \(s,t\), and the two remaining offsets
+\(c,c'\), we have
+\begin{equation}\label{compare}
+ d^2(2X+s)^2-e^2(2X+t)^2=(X+c)^2-(X+c')^2 .
+\end{equation}
+Indeed, for \(4+2\) the four leaves form two pairs, and swapping
+\(c,c'\) absorbs the possible sign. For \(3+3\) the two triples give
+\(d^2(2X+s)^2-(X+c)^2\) and \(e^2(2X+t)^2-(X+c')^2\).
+Opposite signs would require \(4(d^2+e^2)=2\) by comparing quadratic
+coefficients. Equal signs give \eqref{compare}. Conversely,
+\eqref{compare} always gives a reduction by two triples.
+
+Comparing quadratic terms in \eqref{compare} gives \(d=e\).
+If \(d=0\) or \(s=t\), then \(c=c'\) and the multiset is paired.
+Otherwise swap the triples if necessary so that \(s>t\). The linear and constant terms give
+\[
+ c-c'=2d^2(s-t),\qquad (c-c')(c+c')=d^2(s-t)(s+t).
+\]
+Thus \(z=(c+c')/2=(s+t)/4\) is integral since \(c-c'\) is even.
+The sums \(s,t\) both have the parity of \(d\), so \(u=(s-t)/2\)
+is a positive integer. Since \(s=2z+u\), also \(u\equiv d\pmod2\).
+The pairs have centres \(z\pm u/2\) and gap \(d\), and the two remaining
+offsets are \(z\pm 2d^2u\). This is \eqref{family}.
+Conversely these pairs, with \(s=2z+u\), \(t=2z-u\) and
+\(c=z+2d^2u\), \(c'=z-2d^2u\), make both sides of \eqref{compare}
+equal to \(8d^2u(X+z)\).
+\end{proof}
+
+Hickerson and Kleber's example \cite[\S4, (4.0)]{HK} has
+\((z,u,d)=(0,3,1)\). Shen and Wu's six-element block
+\cite[Lemma~3.1, p.~2]{SW} has \((z,u,d)=(10,5,1)\) before translation.
+Both use height three, the minimum since height two allows only four leaves.
+
+\begin{corollary}\label{eight}
+Let \(A\) be a nonempty finite set of distinct integers. Suppose that
+every integer translate of \(A\) reduces to zero by replacing pairs
+\(x,y\) with \(|x^2-y^2|\). If no reflection \(a\mapsto m-a\) with
+\(m\in\mathbb Z\) preserves \(A\), then \(|A|\ge8\), and equality occurs.
+\end{corollary}
+
+\begin{proof}
+Odd sizes fail, and Corollary~\ref{six} forces any smaller set of
+distinct integers with this property to have centre \(z\) as in
+\eqref{family}. Hickerson and Kleber \cite[\S4, (4.2)]{HK} give
+\(\{0,1,3,5,12,13,18,20\}\). Reflection would require \(m=20\),
+but \(19\) is absent. With \(Y=2X\), the four pairs \((0,5)\), \((1,12)\),
+\((3,13)\) and \((18,20)\) give
+\[
+ 25(Y+5)^2-121(Y+13)^2
+ =-\bigl(100(Y+16)^2-4(Y+38)^2\bigr).
+\]
+Thus the groups of four agree in absolute value at every shift,
+and the last move gives zero.
+\end{proof}
+
+\paragraph{Intervals.}
+For consecutive integers, Hickerson and Kleber's remaining length-36
+question \cite[\S4, Open Problem~1]{HK} was answered affirmatively by
+Shen and Wu \cite[Theorem~1.1 and Corollary~1.2, p.~1]{SW}.
+They obtain exactly the lengths divisible by \(12\) and at least \(24\)
+by combining their construction with the results of \cite[\S\S2,4]{HK}.
+
+\paragraph{Scope of verification.}
+The Lean theorem
+\href{https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Combinatorics/PolynomialTrees/HickersonKleberShiftZero.lean}{\texttt{HickersonKleber.result}}
+proves Theorem~\ref{main} and the arithmetic criterion in Section~3 for every nonempty
+integer multiset.
+Corollaries~\ref{six} and~\ref{eight} have written proofs.
+The program compares the polynomial identity test with the one-shift
+tree test for one to six entries in \(\{-2,-1,0,1,2\}\). It also checks
+Corollary~\ref{six} against the tree test on all normalized sextuples of
+diameter at most 20.
+
+\begin{thebibliography}{9}
+\bibitem{HK} Dean Hickerson and Michael Kleber,
+\emph{Reducing a Set by Subtracting Squares},
+Journal of Integer Sequences \textbf{2} (1999), Article 99.1.4.
+\url{https://cs.uwaterloo.ca/journals/JIS/HICKERSON/hickerson.html}.
+\bibitem{SW} Zhao Shen and Youran Wu,
+\emph{Reducing Every Set of 36 Consecutive Integers to Zero by Differences of Squares},
+\href{https://arxiv.org/pdf/2609.00098v1}{arXiv:2609.00098v1} (2026).
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

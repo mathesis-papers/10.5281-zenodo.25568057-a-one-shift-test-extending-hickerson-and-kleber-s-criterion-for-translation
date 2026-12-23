@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 73955,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "08c23981faf0a3dc933dcbca68bbb7bc5a77f7ccd9c1c496afb318f8ba9f7b9e",
+      "sha256": "08c23981faf0a3dc933dcbca68bbb7bc5a77f7ccd9c1c496afb318f8ba9f7b9e"
+    },
+    "source": {
+      "bytes": 8862,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "37ea3e19cb640176d1208c38c46e73e27ad706f2efa8349756c269a4d5b0fef0",
+      "sha256": "37ea3e19cb640176d1208c38c46e73e27ad706f2efa8349756c269a4d5b0fef0"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "For Open Problem 0 of Hickerson and Kleber (1999, JIS Article 99.1.4, §4, after (4.2)), we extend their polynomial criterion to a one-shift test for reduction to zero by absolute differences of squares. For a nonempty multiset of k integers, every translate reduces to zero exactly when k is even and the specified translate admits a zero reduction of height at most k/2. Parity at each depth bounds the height, and a coefficient estimate determines the translate. We classify all such multisets through size six and show that eight is the smallest size of an asymmetric set of distinct integers with this property.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "cc79bb363f1a6fb35ea597aa419415430412049b",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Combinatorics/PolynomialTrees/HickersonKleberShiftZero.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 73955,
+      "sha256": "08c23981faf0a3dc933dcbca68bbb7bc5a77f7ccd9c1c496afb318f8ba9f7b9e",
+      "url": "/api/v1/collected-papers/hickerson-kleber-one-shift/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-23T13:47:22.317993040Z",
+    "record": "hickerson-kleber-one-shift",
+    "repository_name": "10.5281-zenodo.25568057-a-one-shift-test-extending-hickerson-and-kleber-s-criterion-for-translation",
+    "source": {
+      "bytes": 8862,
+      "sha256": "37ea3e19cb640176d1208c38c46e73e27ad706f2efa8349756c269a4d5b0fef0",
+      "url": "/api/v1/collected-papers/hickerson-kleber-one-shift/files/source?version=1"
+    },
+    "title": "A one-shift test extending Hickerson and Kleber's criterion for translation invariant reductions",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-23T13:47:22.317993040Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "hickerson-kleber-one-shift"
+  }
+}
